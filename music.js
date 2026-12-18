@@ -1,5 +1,5 @@
 // Draw without replacement. Avoid repeating the last piece at a shuffle boundary.
-let deck=[],current=-1,muted=false
+let deck=[],current=-1,muted=true
 function drawTrack(){
  if(!deck.length){
   deck=album.map((_,i)=>i)
@@ -14,7 +14,8 @@ function drawTrack(){
  }
  return deck.pop()
 }
-player.volume=.7
+const initialVolume=.2
+volume.value=player.volume=initialVolume
 function audioUI(){
  const stopped=player.paused||muted
  music.textContent=player.error?'Retry music':stopped?'♫ Play music':'Ⅱ Music'
@@ -33,7 +34,7 @@ player.onplaying=player.onpause=player.onerror=audioUI
 music.onclick=()=>{
  if(player.paused||muted){
   muted=false
-  if(!player.volume)volume.value=player.volume=.7
+  if(!player.volume)volume.value=player.volume=initialVolume
   if(player.error)player.load()
   play()
  }else{muted=true;player.pause()}
@@ -41,7 +42,4 @@ music.onclick=()=>{
 }
 $('skip').onclick=nextTrack
 volume.oninput=()=>{player.volume=+volume.value;muted=!player.volume;if(muted)player.pause();else play()}
-document.addEventListener('click',e=>{
- if(e.target!==music&&e.target!==$('skip')&&player.paused&&!player.error)play()
-})
 nextTrack()

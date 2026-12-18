@@ -1,0 +1,228 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ash Circuit Overdrive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101224;color:#fff3dc;font:16px/1.5 system-ui}button{cursor:pointer;background:#20253b;color:inherit;font:bold 14px monospace;letter-spacing:.045em;text-transform:uppercase;padding:12px 16px;border:1px solid #56586c;touch-action:manipulation}button:hover,button:focus-visible{border-color:#ffd798;color:white;background:#343d58}button:disabled{opacity:.48;cursor:default}.hot,.sel{background:#ff7546;color:#171326;border-color:#ffb17c}.hot:hover,.sel:hover{background:#ffb568;color:#151422}#sky{width:100%;height:100%;position:fixed;inset:0;z-index:-2}canvas{image-rendering:pixelated}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:14px 3%}header b{font-style:italic;letter-spacing:-.05em;font-size:22px}header button{font-size:12px;padding:10px}main{width:min(1160px,95%);margin:auto;padding-bottom:22px}#hero{position:absolute;top:50%;left:7%;transform:translateY(-43%);display:grid;justify-items:start;gap:10px}h1,h2,h3,p{margin:0}h1{font:italic 1000 min(11vw,18vh)/.84 Arial;letter-spacing:-.06em;filter:drop-shadow(4px 6px #111225);-webkit-text-stroke:.02em;margin:6px 0 20px}h1 span{display:block;color:#ff693c;font-size:.83em}small,.gold{color:#ffd398;font:bold 14px monospace;letter-spacing:.13em}#hero button{min-width:210px;text-align:left}#hero .hot{font-size:19px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}.box{background:#111527f5;border:1px solid #48475e;padding:18px}.story{max-width:680px;margin:8vh auto;padding:clamp(20px,5vw,50px);box-shadow:0 16px 70px #0d0c21aa}.story p{margin:20px 0;font:20px/1.55 Georgia}h2{font:italic 900 clamp(28px,4vw,52px)/1.1 Arial;letter-spacing:-.04em;margin:8px 0}h3{font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}.card{text-align:left;padding:10px;display:flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0}.card canvas{width:76px;flex-shrink:0}.card span{font:13px/1.55 monospace}.card strong{font-size:16px;display:block}.pick{position:sticky;top:0;z-index:1}.row{justify-content:space-between}.muted{color:#c4c6d8;font-size:14px}.arena{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;align-items:center}#board{width:100%;display:block;touch-action:manipulation;cursor:pointer;max-height:77vh;object-fit:contain}.side{display:grid;gap:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions button{padding:11px 3px}#feed{color:#ffd398;min-height:3em;font:14px/1.4 monospace}.queue{display:flex;overflow:auto;gap:6px;white-space:nowrap;padding:6px 0}.queue span{background:#13192b;padding:6px 10px;font:13px monospace}.ally{color:#74edff}.foe{color:#ff937a}.queue span:first-child{border-bottom:2px solid #ffe19f}#track{font:13px monospace}#hint{min-height:48px}input{width:72px;accent-color:#ff8054}body:not(.title){background:linear-gradient(135deg,#18172e,#322439 60%,#11182b);min-height:100vh}body:not(.title) #sky{opacity:.12}body.title #music{border-color:#ffd398}#music{min-height:40px}button:active{transform:translateY(1px)}
+@media(max-width:850px){.arena{grid-template-columns:1fr}.side{gap:6px;padding:10px}.actions{grid-template-columns:repeat(4,1fr)}#board{max-height:none}#track,header b{display:none}header{justify-content:flex-end;padding:6px}#hint,#feed{min-height:0;font-size:14px}.grid{grid-template-columns:repeat(2,1fr)}.card{display:block;padding:7px}.card canvas{float:left;width:56px}.pick{padding:9px}.actions button{font-size:12px}.queue{padding:1px}.story{margin-top:3vh}}
+@media(max-aspect-ratio:1/1){#hero{top:69%}h1{font-size:17vw}#hero button{padding:10px}}@media(max-height:540px){#hero{gap:5px}#hero button{padding:7px}h1{margin:0 0 7px}.arena{grid-template-columns:1fr 285px}.actions{grid-template-columns:1fr 1fr}}
+
+main{width:min(1540px,96%)}#viewport{min-width:0;overflow:auto;max-height:76vh}#viewport.zoom #board{width:max(165%,970px);max-height:none;touch-action:pan-x pan-y}#portrait{width:170px;margin:auto}#zoom{padding:6px 12px}.grid{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}.card canvas{width:118px}.card{background:linear-gradient(145deg,#303955,#16182a)}.card.sel{background:linear-gradient(145deg,#ac4935,#492b3a);color:white}.card:hover{color:#fff;background:#394664}.card span{font-size:14px}body:not(.title) #sky{display:none}#hero{gap:7px;transform:translateY(-46%)}#hero button{padding:10px 18px}#hero .hot{font-size:17px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.card canvas{width:min(100%,145px);float:none;margin:auto;display:block}.side{display:block;min-height:160px}.actions{margin:6px 0;clear:both}#portrait{width:86px;float:left;margin-right:8px}.side .row{display:block}.side h3{display:inline;margin-right:8px}#viewport{max-height:44vh}#hero{top:66%}#hero button{padding:8px 16px}#track{display:none}}
+@media(max-height:610px){#hero{gap:4px;top:51%}#hero button{padding:5px 12px}h1{font-size:14vh;margin:0 0 4px}#portrait{width:76px}#viewport{max-height:70vh}}
+#track{display:block;color:#ffdcad;max-width:34vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}header nav{justify-content:flex-end}#skip{min-height:40px}
+@media(max-width:850px){header nav{width:100%;gap:6px;justify-content:center}#track{order:1;flex-basis:100%;max-width:100%;text-align:center;font-size:12px}header button{padding:7px;font-size:11px}#volume{width:58px}#music,#skip{min-height:33px}}
+@media(max-height:510px) and (orientation:landscape){body.title header nav{width:auto;max-width:55%;justify-content:flex-end}}
+.pick #info{min-height:1.5em}#slots,.contracts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}#slots button{padding:9px 2px;text-transform:none;letter-spacing:0}#slots .target{color:#ffbd95;border-color:#ff804c;background:#502c2b;box-shadow:inset 0 -3px #ff804c}.contracts{grid-template-columns:repeat(3,1fr);font-size:14px;line-height:1.35}.contracts>div,.reward{padding:10px;background:#20253b;border-left:3px solid #ff804c;color:#fff2dd}.contracts b,.reward{color:#ffb088}.contracts .done{border-color:#72e4c1}.done b{color:#72e4c1}.frame{min-width:0;-webkit-tap-highlight-color:transparent;transition:none}.frame .number{display:inline-block;min-height:1.5em}.frame.locked{opacity:1;cursor:default;color:#bbc2d4;background:#181b2b}.locked canvas{filter:grayscale(1);opacity:.55}.locked em{font:normal 13px system-ui;color:#ffbc8a}.card.frame.sel,.card.frame.sel:hover,.card.frame.sel:active,.card.frame.sel:focus{background:#ff792f;color:#160e1a;border-color:#ffbc75}.frame:not(.sel):hover{background:linear-gradient(145deg,#303955,#16182a)}.frame:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:700px){.contracts{grid-template-columns:1fr;gap:4px}.contracts>div{padding:6px 9px}.contracts br{display:none}.contracts b:after{content:' · '}#slots button{font-size:12px}#swap,#info{font-size:13px}.pick h3{font-size:15px}.pick .hot{padding:9px}.frame span{font-size:13px}}
+@media(max-height:500px){.pick{position:static}}
+.episode{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;max-width:1180px;margin:3vh auto 0;background:#100d23;border-bottom:3px solid #a95df1;box-shadow:0 15px 50px #08061d80}
+.still{position:relative;aspect-ratio:5/4;overflow:hidden;background:#1a1132}
+.still img{position:absolute;width:208%;height:312%;max-width:none;left:calc(-2% - 104% * var(--x));top:calc(-2% - 104% * var(--y));object-fit:fill}
+.script{padding:clamp(18px,2.7vw,36px)}
+.script small{color:#fc9edb}.script h2{font-size:clamp(30px,3.1vw,46px);line-height:1.02}
+.where{font:700 14px monospace;color:#86edff;text-transform:uppercase;letter-spacing:.04em}
+.script p{margin:18px 0;font-size:17px;line-height:1.52;color:#f5efff}
+.speech{display:grid;grid-template-columns:86px 1fr;gap:10px;margin:10px 0;color:#efe7ff;line-height:1.42}
+.speech strong{color:#dbacff;font:bold 14px/1.4 monospace;text-transform:uppercase}
+.job{padding:12px 0;border-top:1px solid #695284;margin-top:18px;color:#ffda90}
+.script .hot{margin-top:10px;background:#994df1;color:white;border-color:#dcacff}
+.episodeGoals{max-width:1180px;margin:12px auto}
+@media(max-width:860px){.episode{grid-template-columns:1fr;margin:4px auto;max-width:630px}.speech{grid-template-columns:70px 1fr}.speech strong{font-size:12px}.script .hot{width:100%}.script p{font-size:16px}.episodeGoals{max-width:630px}}
+</style><link rel="stylesheet" href="drive.css">
+<canvas id=sky></canvas><header><b id=brand></b><nav><span id=track></span><button id=music>♫ Play music</button><button id=skip aria-label="Next track" title="Next track">Next ♫</button><input aria-label="Music volume" type=range min=0 max=1 step=.05 value=.7 id=volume><button id=back onclick="titlePage()">Menu</button></nav></header><main id=app></main><audio id=player preload=auto></audio>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),player=$('player'),music=$('music'),volume=$('volume');
+let page='',epoch=0;
+</script><script src="album.js"></script><script src="music.js"></script><script>
+let g=$('sky').getContext('2d'),skin=null
+const R=Math.random,F=Math.floor,abs=Math.abs,cl=(v,a,b)=>Math.max(a,Math.min(v,b)),ink='#101326',ice='#72fcff',fire='#ff562a',cream='#fff1d3';
+let t=0,W,H,state='home',stage=0,seed,keys={},shots=[],bits=[],p,e,shake=0,elapsed=0;
+function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(F(x),F(y),Math.ceil(w),Math.ceil(h))}
+function poly(f,...a){g.fillStyle=f;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()}
+function line(x,y,u,v,f,w=1){g.strokeStyle=f;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function scene(){
+seed=75;let grad=g.createLinearGradient(0,0,0,H*.75);[["#362d63","#b34664","#ff7240","#ffcb77"],["#132047","#38539b","#cc6893","#ffc49b"],["#250f36","#8a1944","#eb392d","#ff9c41"]][stage].forEach((v,i)=>grad.addColorStop(i/3,v));rect(0,0,W,H,grad)
+let sx=W*(state=="home"?.69:.53),sy=H*.39,r=H*.265;
+for(let i=-F(r);i<=r;i++){let a=Math.sqrt(r*r-i*i);if(i<r*.3||i%8>1)rect(sx-a,sy+i,2*a,1,'#fff3b3')}
+for(let i=0;i<58;i++){let x=rand()*W,y=rand()*H*.53;for(let j=0;j<7;j++)rect(x+rand()*60-30,y+rand()*7,rand()*67,rand()*3,i%3?'#ffb26455':'#551e4b44')}
+for(let j=0;j<3;j++){let f=['#933e58','#532c4b','#201d39'][j];for(let x=-5;x<W;){let w=6+F(rand()*24),y=H*(.34+j*.13+rand()*.26);rect(x,y,w,H,f);rect(x+3,y-4,w*.5,5,f);if(rand()<.45){rect(x+4,y-23,1,24,f);rect(x+4,y-23,1,2,fire)}
+for(let a=2;a<w-2;a+=4)for(let b=y+4;b<H*.85;b+=5)if(rand()<.26)rect(x+a,b,2,1,'#ff9567');x+=w+rand()*3}}
+for(let x of [W*.09,W*.88]){rect(x,H*.32,5,H,ink);for(let i=0;i<3;i++)rect(x-7,H*.35+i*7,19,2,ink);for(let i=-140;i<140;i++)rect(x+i,H*.35+abs(i)*.42-i*i*.003,1,1,ink)}
+rect(0,H*.84,W,H,ink);for(let x=0;x<W;x+=28){rect(x,H*.84,27,3,'#db7764');rect(x,H*.84+4,26,6,'#473449');poly('#2b293f',x,H*.84+11,x+25,H*.84+11,x+25+(x-W/2)*.25,H,x+(x-W/2)*.25,H)}
+}
+const classes=['Knight','Warden','Gunner','Seraph','Hunter','Oracle','Mortar','Harrier'],skills=['Cleave','Fortify','Piercer','Mend','Deadeye','Hex','Barrage','Dive'],notes=['Strike a target and nearby enemies.','Shield all allies within 2 tiles of you.','Long shot at +2 range.','Repair one ally, including yourself.','Heavy shot at +1 range.','Damage and weaken the next attack.','Blast a target and adjacent enemies.','Strike within 3 tiles and drain armor.']
+const names='Shrike Flint Orison Halberd Bastion Rook Argent Keep Kestrel Ardent Cinder Vesper Lark Solace Haven Lyric Sable Flintlock Longbow Thorn Rune Weaver Mirage Comet Anvil Belfry Vulcan Rampart Gale Sparrow Kite Zephyr'.split(' ')
+const enemies='Tollkeeper Clapper Sexton Reliquary Matins Hound Hart Falcon Boar Huntsman Amethyst Ivory Jasper Onyx Opal Vow Ember Votive Incense Cantor Herald Scepter Diadem Throne Sovereign'.split(' ')
+const colors=['#f8ecda','#fa8a57','#72c8dc','#c7a1ee','#92dbab','#efbd54','#eb8b9d','#96aafa']
+function frame(i,bad=false){
+let role=bad?[0,2,3,1,5,7,0,4,1,6,2,5,3,4,0,6,1,7,3,5,4,2,7,1,0][i]:F(i/4),v=i%4,boss=bad&&i%5==4
+let [hp,power,move,range,speed]=[[97,29,4,1,6],[126,23,3,1,4],[79,23,3,4,5],[78,20,4,3,7],[69,25,3,5,6],[80,22,4,3,5],[86,26,2,4,3],[73,26,5,2,8]][role]
+let color=bad?['#d85346','#aab3d8','#d2a3fc','#67c4ac','#ffbc49'][i%5]:colors[(role+v*3)%8]
+return {id:i,bad,role,name:(bad?enemies:names)[i],color,shade:bad?['#772941','#35466b','#634280','#205261','#a2492e'][i%5]:['#667493','#774859','#366381','#61598c'][v],max:bad?F(hp*(.53+.058*F(i/5)))+(boss?26:0):hp+[0,16,-8,4][v],power:bad?F(power*(.55+.075*F(i/5)))+(boss?4:0):power+[2,0,4,-2][v],move:move+(v==3?1:0),range,speed:speed+[1,-1,0,0][v],boss}
+}
+let roster=names.map((_,i)=>frame(i)),court=enemies.map((_,i)=>frame(i,true))
+const chapters=[
+{
+ title:'After the Encore',where:'Club Mercury · Koyo Bay',time:'23:46',
+ alt:'Mara Venn singing under violet stage lights at Club Mercury.',
+ scene:'The freight loader came through the back wall of Club Mercury halfway through Mara Venn’s second set. She saw the drummer dive, heard a string break, and found herself staring into an empty cab.',
+ lines:[['Nia','Mara? It’s Nia at Royal dispatch. I’ve got eleven more of those things coming down Frostgate. Can you get your wreckers out?'],['Mara','Give me a minute to get the bass player out from under the bar.']],
+ job:'Take the Ash Circuit salvage crew up Frostgate Pass. Clear the five security frames blocking access to the runaway loaders.',
+ after:'Mara pulled the flight recorder out of the first wreck. Someone had signed for all twelve machines with her company seal. According to the clock, she’d done it during her guitar solo.',
+ exchange:[['Tarin','Lucky for you, I taped the show.'],['Mara','How bad was it?'],['Tarin','You want an alibi or a review?']]
+},
+{
+ title:'The Last Local',where:'East Line · Split Viaduct',time:'00:21',
+ alt:'A commuter train throws sparks as it crosses the neon waterfront.',
+ scene:'Tarin drove the last train out of the docks. From the cab he could see five white security frames standing across the rails. Behind him, three hundred night-shift workers were changing out of their boots.',
+ lines:[['Tarin','Control wants me to open the doors. We’re eighty meters over the bay.'],['Nia','Keep them shut. I just heard a supervisor tell the news desk you’d already evacuated.']],
+ job:'Clear all three spans of the viaduct so Tarin can get the dockworkers to Central.',
+ after:'The train slid into Central with blue paint down one side. On the platform, a Royal Dynamics spokesman was halfway through a live interview about the loss of everyone aboard.',
+ exchange:[['Tarin','You should’ve seen his face when I asked him to hold my coffee.'],['Nia','I did. Channel Eight got the whole thing.']]
+},
+{
+ title:'Hot Metal',where:'Crucible Works · Line Four',time:'01:08',
+ alt:'An armored industrial machine looms over the orange glow of a foundry.',
+ scene:'A machinist from the train took Mara through the fence at Crucible Works. His crew had spent six months fitting remote controls to civilian frames. Royal said the city needed them for earthquake rescue.',
+ lines:[['Machinist','See those orange tags? That’s every machine we ever touched. Opal’s feeding them to the furnace.'],['Mara','I need one controller intact. How do we shut her down?'],['Machinist','I left you something on the test floor. Watch where you put your feet.']],
+ job:'Recover both test rigs, bring down Opal and clear the foundry floor.',
+ after:'Inside the salvaged controller was a printed strip of service orders. Mara held it up to the furnace light. The last address belonged to the dispatch center where Nia worked.',
+ exchange:[['Mara','Your building’s on the list. Get everybody out.'],['Nia','The elevators just went to executive control. How fast can you get here?']]
+},
+{
+ title:'Stay on the Line',where:'Royal Dispatch · Floor 38',time:'01:52',
+ alt:'Nia at her switchboard, surrounded by the glow of CRT monitors.',
+ scene:'Nia rolled her chair down the aisle, unplugging headsets as she went. At the last desk she patched the executive line into the training recorder. The little red lamp came on.',
+ lines:[['Sano','I want the waterfront cleared before the morning vote. If a contractor has to carry the liability, pick one without a legal department.'],['Nia','Mara, I think I’ve found the man who hired you.']],
+ job:'Break through the security detail on the call floor and get Nia and the original recording out.',
+ after:'Nia came down the service stairs in stocking feet, heels in one hand and a cassette in the other. Across the bay, the lights in Royal Tower were coming on floor by floor.',
+ exchange:[['Nia','The redevelopment vote’s at nine. Royal gets the entire waterfront if the city declares it unsafe.'],['Mara','Can you get me into that tower?']]
+},
+{
+ title:'A View of the Harbor',where:'Crown Plaza · Royal Tower',time:'03:17',
+ alt:'Director Sano looks out over the harbor from his glass-walled boardroom.',
+ scene:'Sano had a scale model of the new waterfront in his office. Tiny yachts floated in a sheet of blue glass. Where the freight terminal should have been, an electric train circled a hotel.',
+ lines:[['Sano','I can have the charges dropped tonight. You’ll get new machines and a berth in the north marina.'],['Mara','What happens to the people on the late shift?'],['Sano','We’ve set aside a relocation fund.']],
+ job:'Defeat Sovereign and the corporate guard to reach the orbital elevator controls.',
+ after:'Sano was still talking when Nia put his own voice through the lobby speakers. Outside, the harbor cranes turned inland together. The control signal was coming from the relay at the top of the elevator.',
+ exchange:[['Nia','I can get the tape on the morning news. That still leaves a couple hundred cranes heading for downtown.'],['Mara','Send us up.']]
+},
+{
+ title:'First Light',where:'Orbital Vault · Pacific Relay',time:'05:40',
+ alt:'A white salvage frame faces an orbital relay above the bright rim of Earth.',
+ scene:'Sunrise found the four wreckers on the outside of the relay, paint blistered from the climb. Below them, a thin line of fishing boats was towing the harbor ferries clear. Vesper Rex unfolded its wings across the service deck.',
+ lines:[['Tarin','Mara, the guys from the yard are listening on the freight band. They’d like to know if you take requests.'],['Mara','Tell them I’ll play anything they want if they help me put that wall back up.']],
+ job:'Collect the three service modules and destroy Vesper Rex and its escort. Nia will cut the remote link from the ground.',
+ after:'The cranes stopped six blocks short of Central. By nine, every station in Koyo Bay had played Sano’s tape. The council postponed the vote indefinitely. Six weeks later, Mercury reopened. The new back wall was made of blue steel with a row of train windows across the top.',
+ exchange:[['Nia','Tarin’s here. He brought the whole late shift.'],['Mara','Then we’ll start with the one we never got to finish.']]
+}]
+function story(end=false){
+ const finale=progress.won,post=end||finale
+ const n=finale?5:progress.level-(end?1:0),c=chapters[n]
+ const img=finale?0:n
+ const speech=(post?c.exchange:c.lines).map(([name,line])=>'<div class="speech"><strong>'+name+'</strong><div>'+line+'</div></div>').join('')
+ const title=finale?'Saturday at Mercury':c.title
+ const place=finale?'Club Mercury · Six weeks later':c.where+' / '+c.time
+ const label=finale?'EPILOGUE':('EPISODE 0'+(n+1)+(end?'  /  CLEAR':'  /  06'))
+ const action=finale?button('Replay campaign','resetStory()','hot'):end?button('Next episode','story()','hot'):button('Select squad','hangar()','hot')
+ show('story','<article class="episode"><div class="still"><img alt="'+chapters[img].alt+'" src="episodes.png" style="--x:'+img%2+';--y:'+F(img/2)+'"></div><div class="script"><small>'+label+'</small><h2>'+title+'</h2><div class="where">'+place+'</div><p>'+(post?c.after:c.scene)+'</p>'+speech+(post?rewards():'<div class="job">'+c.job+'</div>')+action+'</div></article>'+(post?'':'<div class="episodeGoals">'+goals(n)+'</div>'))
+}
+for(const [i,name] of ['Cygnus','Aurora','Umbra','Nocturne','Vesper Rex'].entries()){
+ let o=frame([1,7,11,17,24][i],true)
+ court.push({...o,id:25+i,name,color:['#d3afff','#89caff','#b493ff','#ff9788','#f6dbff'][i],shade:'#6e3697',boss:i===4,role:i===4?5:o.role})
+}
+Object.assign(court[14],{max:182,move:2,speed:3,power:23,range:3})
+Object.assign(court[29],{max:260,move:2,speed:3,power:26,range:3})
+let progress={level:0,team:[0,9,12,19],won:false},u=[],actor,order=[],round,mode,origin,walked,log='',inspect=null,anim=null
+try{progress=JSON.parse(localStorage.ashBell2)||progress}catch{}
+function save(){try{localStorage.ashBell2=JSON.stringify(progress)}catch{}}
+function button(str,fn,cls='',disabled=false){return '<button class="'+cls+'" onclick="'+fn+'" '+(disabled?'disabled':'')+'>'+str+'</button>'}
+function show(v,html){journey=null;page=v;epoch++;document.body.className=v=='title'?'title':'';$('brand').textContent=v=='title'?'':'ASH CIRCUIT OVERDRIVE';$('back').hidden=v=='title';app.innerHTML=html;scrollTo(0,0)}
+
+function titlePage(){state='home';stage=0;show('title','<div id=hero><h1 aria-label="Ash Circuit Overdrive"><span>ASH</span><span>CIRCUIT</span><em>OVERDRIVE</em></h1>'+button(progress.won?'Epilogue':progress.level?'Continue · '+(progress.level+1):'Start campaign','story()','hot')+button('Skirmish','atlas()')+button('Hangar · 32','hangar()')+button('Enemy codex · 30','codex()')+button('Field manual','manual()')+'</div>')}
+function resetStory(){progress.level=0;progress.won=false;save();story()}
+function manual(){show('manual','<article class="box story"><small>TACTICAL FIELD MANUAL</small><h2>Command four frames</h2><p>Fast frames act first each round. Select a blue tile to move, then a red target to attack. You can attack without moving. Undo a move before you commit.</p><p>Each step costs one movement, plus one for climbing. Seraphs and Harriers fly over obstacles and other frames. Terrain blocks ground travel. Weapons can shoot over obstacles. Use Zoom to pan around the board. Higher ground adds 5 damage. Range counts horizontal and vertical tiles, never diagonals.</p><p>Skills need two turns to recharge. Guard halves incoming damage until your next turn. Destroy all five hostiles to advance. Gold marks a shield. Purple marks a weakened attack. Your squad repairs between battles. New frames unlock immediately in campaign and skirmish, even if you lose the fight. Victories and unlocks save in this browser. Leaving a battle resets that fight.</p><div class=muted>Original score rendered with the TimGM6mb orchestral sound bank. Use Play Music if your browser waits for a tap.</div><br>'+button('Campaign','story()','hot')+'</article>')}
+function cards(list){return list.map(o=>{let sel=!o.bad&&progress.team.includes(o.id);return '<button class="card '+(sel?'sel':'')+'" onclick="'+(o.bad?'info('+o.id+',true)':'choose('+o.id+')')+'"><canvas width=208 height=208></canvas><span><strong>'+(sel?'✓ ':'')+o.name+'</strong>'+classes[o.role]+' · '+skills[o.role]+'<br>HP '+o.max+' · ATK '+o.power+'<br>Move '+o.move+' · RNG '+o.range+'<br>Speed '+o.speed+'</span></button>'}).join('')}
+function paint(list){document.querySelectorAll('.card canvas').forEach((c,i)=>{g=c.getContext('2d');if(c.getBoundingClientRect().bottom<0||c.getBoundingClientRect().top>innerHeight)return;g.clearRect(0,0,208,208);sprite(list[i],104,189,208)});skin=null}
+function info(i,bad){if(bad&&(i===14||i===29)){$('titanArt').className=i===14?'opal':'rex';$('titanName').textContent=court[i].name+' · 2×2';$('titanView').showModal()}let o=(bad?court:roster)[i];$('info').textContent=(bad?'Chapter '+(F(i/5)+1)+' · ':'')+o.name+' / '+(bad&&encounters[F(i/5)]&&i%5===4?encounters[F(i/5)].attack+' — '+encounters[F(i/5)].pattern+' at half HP':skills[o.role]+' — '+notes[o.role])}
+function codex(){show('codex','<dialog id=titanView><div class=row><h3 id=titanName></h3><button onclick="this.closest(&quot;dialog&quot;).close()">Close</button></div><div id=titanArt></div></dialog><div class="box pick"><h3>Royal Dynamics · 30 hostile frames</h3><div id=info>Choose a frame to inspect its skill. Select Opal or Vesper Rex for full artwork.</div></div><div class=grid>'+cards(court)+'</div>');paint(court)}
+</script><script src="forge.js"></script><script src="maps.js"></script><script src="overdrive.js"></script><script src="squad.js"></script><script>function battle(map){
+results=[];repairs=0;kills.clear();practice=Number.isInteger(map);let n=practice?map:progress.level;field(n);show('battle','<div class=row><b>'+(practice?'Skirmish':'0'+(n+1))+' / '+fields[n]+'</b><span id=round></span><button id=zoom onclick="zoom()">Zoom</button></div><div id=queue class=queue></div><div class=arena><div id=viewport><canvas id=board width=1360 height=840></canvas></div><div class="box side" id=panel></div></div>')
+u=[...progress.team.map(i=>roster[i]),...court.slice(5*n,5*n+5)].map((o,i)=>({...o,x:[1,2,2,1,12,11,11,12,12][i],y:[2,4,6,8,2,4,6,8,5][i],hp:o.max,cd:0}))
+setupRaid(n);round=0;order=[];log='Clear the five Royal Dynamics frames.';anim=null;$('board').onclick=pick;advance()}
+function moves(a,parents){let list=[tile(a)],cost=new Map([[tile(a),0]]),fly=[3,7].includes(a.role)
+for(let i=0;i<list.length;i++){let b=list[i];for(let c of tiles){if(dist(c,b)!=1||(a.raid?!fits(a,c):(!fly&&(c.block||at(c)))))continue;let k=cost.get(b)+1+(fly?0:Math.max(0,c.z-b.z));if(k<=a.move&&k<(cost.get(c)??99)){cost.set(c,k);parents?.set(c,b);list.push(c)}}}
+if(a.raid)return [...cost.keys()].filter(c=>c!==tile(a));return [...cost.keys()].filter(c=>!at(c)&&!c.block&&(!a.bad||!loot.some(i=>!i.got&&!dist(c,i))))}
+function range(a,s){let extra=!a.bad&&loot[2]?.got?1:0;return extra+(s?[1,0,a.range+2,4,a.range+1,4,a.range,3][a.role]:a.range)}
+function legal(a,b,s,from=a){return !(b.raid&&barrier())&&b.hp>0&&dist(a.raid?{...from,raid:true}:from,b==a?from:b)<=range(a,s)&&(s&&a.role==1?b==a:s&&a.role==3?b.bad==a.bad&&b.hp<b.max:a.bad!=b.bad)}
+function damage(a,b,s,from=a){return Math.ceil(raidDamage(a,b,a.power+(tile(from).z>tile(b).z?5:0)+(s?[9,0,12,0,15,6,6,8][a.role]:0))*(b.guard?.5:1)*(a.weak?.65:1))}
+function advance(){
+let left=u.filter(a=>a.hp>0);if(!left.some(a=>a.bad)||!left.some(a=>!a.bad)){let win=left.some(a=>!a.bad);if(win&&((nMap==1&&round<=7)||(nMap==2&&left.length==4)||(nMap==4&&left.length>=3)))award(2);if(practice)return finishPractice(win);if(win){if(progress.level==5)progress.won=true;else progress.level++;save();story(true)}else{show('loss','<article class="box story"><small>RECOVERY FAILED</small><h2>Regroup</h2>'+rewards()+goals(nMap)+'<p>“I’ve got a crane on the way. Meet me back at the yard.” — Nia</p>'+button('Retry','battle()','hot')+button('Refit','hangar()')+'</article>')}return}
+order=order.filter(a=>a.hp>0);if(!order.length){round++;raidRound();left=left.filter(o=>o.hp);if(!left.some(o=>!o.bad))return advance();order=left.sort((a,b)=>a.raid?1:b.raid?-1:b.speed-a.speed)}
+actor=order.shift();actor.guard=false;actor.cd=Math.max(0,actor.cd-1);walked=false;lastItem=null;origin=tile(actor);mode=actor.bad?'enemy':'move';inspect=null;ui();if(actor.bad)later(ai,490)}
+function setMode(m){if(actor.bad||mode=='busy')return;if(m=='undo'){return travel([...lastPath].reverse(),true)}mode=m;inspect=null;ui()}
+let journey=null,lastPath=[]
+function moveTo(dest,done){
+ if(journey)return
+ if(dest===tile(actor)){done?.();return}
+ const parents=new Map()
+ if(!moves(actor,parents).includes(dest))return
+ let path=[dest]
+ while(path[0]!==tile(actor))path.unshift(parents.get(path[0]))
+ lastPath=path
+ travel(path,false,done)
+}
+function travel(path,undo,done){
+ const unit=actor,id=epoch,role=unit.role,fly=role===3||role===7
+ const duration=[280,345,290,212,236,250,310,165][role],count=path.length-1
+ let start=performance.now(),elapsed=0
+ journey={unit,path,fly,x:pos(path[0])[0],y:pos(path[0])[1],lift:0,step:0,dir:unit.bad?-1:1,phase:0}
+ mode='busy';inspect=null;ui()
+ function tick(now){
+  if(epoch!==id||!journey||actor!==unit)return
+  elapsed+=Math.min(65,Math.max(0,now-start));start=now
+  const f=Math.min(count,elapsed/duration),i=Math.min(count-1,F(f)),t=f-i
+  const [x,y]=pos(path[i]),[X,Y]=pos(path[i+1])
+  const slide=fly||role==6||role==5?t:t-.075*Math.sin(2*Math.PI*t)
+  const lift=fly?Math.sin(Math.PI*f/count)*(28+count*6):role==5?12*Math.sin(Math.PI*f/count):0
+  Object.assign(journey,{x:x+(X-x)*slide,y:y+(Y-y)*slide,lift,step:F(f*8)%16,dir:Math.sign(X-x),phase:f})
+  if(f<count){draw();requestAnimationFrame(tick);return}
+  let dest=path[count];unit.x=dest.x;unit.y=dest.y;journey=null;walked=!undo;landing(unit,undo)
+  mode=unit.bad?'enemy':undo?'move':'attack';ui();done?.()
+ }
+ requestAnimationFrame(tick)
+}
+function guard(){if(mode=='busy'||actor.bad)return;actor.guard=true;log=actor.name+' guards until its next turn.';advance()}
+function perform(b,s){if(b.raid&&barrier())return;
+let a=actor,r=a.role;mode='busy';if(s)a.cd=3
+if(s&&r==1){u.filter(o=>o.hp&&o.bad==a.bad&&dist(o,a)<=2).forEach(o=>o.guard=true);log=a.name+' shields nearby allies.'}
+else if(s&&r==3){let heal=Math.min(38,b.max-b.hp);b.hp+=heal;if(!a.bad&&nMap==0&&(repairs+=heal)>=25)award(2);log=a.name+' repairs '+b.name+' for '+heal+' HP.'}
+else{let d=damage(a,b,s);let targets=u.filter(o=>o.hp&&!(o.raid&&barrier())&&o.bad!=a.bad&&(o==b||s&&[0,6].includes(r)&&dist(o,b)==1))
+for(let o of targets)o.hp=Math.max(0,o.hp-(o==b?d:Math.ceil(d*.6)))
+if(b.raid&&!b.hp)warning=[];recordKills(a,targets);if(s&&r==5)b.weak=true;if(s&&r==7)a.hp=Math.min(a.max,a.hp+F(d/2));a.weak=false;
+log=a.name+' hits '+b.name+' for '+d+(b.hp?' HP.':' · destroyed!')+(targets.length>1?' Splash ×'+(targets.length-1):'')}
+anim={a,b,s,start:performance.now()};ui();later(()=>{anim=null;advance()},840)}
+function ai(){
+if(actor.raid)return bossTurn()
+let a=actor,choices=[tile(a),...moves(a)],best=-1e6,target=null,spot,skill;
+for(let c of choices){let near=Math.min(...u.filter(o=>o.hp&&!o.bad).map(o=>dist(a.raid?{...c,raid:true}:c,o))),base= -near*3+c.z*2-dist(a,c)*.3
+if(base>best){best=base;spot=c}
+for(let b of u)for(let s of [false,true]){if(s&&(a.cd||a.role==1)||!legal(a,b,s,c))continue
+let d=damage(a,b,s,c),v=(s&&a.role==3?Math.min(38,b.max-b.hp)*1.25:d+(b.hp<=d?36:0))+90+c.z*2+Math.min(near,a.range)-dist(a,c)*.4
+if(v>best){best=v;spot=c;target=b;skill=s}}}
+moveTo(spot,()=>later(()=>{if(target)perform(target,skill);else{a.guard=true;log=a.name+' takes a defensive stance.';advance()}},340))}
+function pick(ev){
+if(actor.bad||mode=='busy')return;let box=$('board').getBoundingClientRect(),scale=Math.min(box.width/1360,box.height/840),x=(ev.clientX-box.left-box.width/2)/scale+680,y=(ev.clientY-box.top-box.height/2)/scale+420
+let c=[...tiles].sort((a,b)=>b.x+b.y-a.x-a.y).find(o=>{let [i,j]=pos(o);return abs(i-x)/52+abs(j-y)/28<=1})
+let b=u.find(o=>{let [i,j]=pos(o);return o.hp&&abs(i-x)<29&&y<j&&y>j-75})
+if(mode=='move'){let drop=loot.find(i=>{let [a,b]=pos(i);return !i.got&&reachable.includes(tile(i))&&abs(x-a)/52+abs(y-b)/28<=1});if(drop)return moveTo(tile(drop))}if(c&&at(c))b=at(c);else if(c&&mode=="move"&&moves(actor).includes(c)&&abs(y-pos(c)[1])<7)b=null
+if(!b&&(!c||!reachable.includes(c)))b=u.find(o=>{let [i,j]=pos(o);return o.raid&&o.hp&&abs(i-x)<77&&y<j&&y>j-143});if(b){if(b.raid&&barrier())log='Barrier active. Collect the numbered equipment first.';inspect=b;if(legal(actor,b,mode=='skill'))return perform(b,mode=='skill');ui();return}
+if(c&&mode=='move'&&moves(actor).includes(c)){inspect=null;moveTo(c)}}
+function ui(){
+let a=actor,s=mode=='skill',lock=a.bad||mode=='busy',b=inspect||a
+$('round').textContent='Round '+round+' · '+u.filter(o=>o.bad&&o.hp).length+' enemies'
+$('queue').innerHTML=[a,...order].filter(o=>o.hp).map(o=>'<span class="'+(o.bad?'foe':'ally')+'">'+o.name+'</span>').join('')
+reachable=mode=='move'?moves(a):[];$('panel').innerHTML=objective()+'<canvas id=portrait width=208 height=208></canvas><div class=row><h3 class="'+(a.bad?'foe':'ally')+'">'+a.name+' / '+classes[a.role]+'</h3><b>'+a.hp+'/'+a.max+'</b></div><div class=muted>ATK '+(a.raid?raid.strength:a.power)+' · MOVE '+a.move+' · RNG '+(a.raid?'ALL':range(a,false))+' · Height '+tile(a).z+'</div><div id=hint>'+(lock?journey?actor.name+' moving…':mode=='busy'?'Resolving action…':'Royal turn':s?notes[a.role]+' Range '+range(a,true)+'.':mode=='move'?'Move on blue or strike a red target.':'Strike a red target or guard.')+'</div><div class=actions>'+button(walked?'Undo':'Move',"setMode('"+(walked?'undo':'move')+"')",mode=='move'?'sel':'',lock)+button('Attack',"setMode('attack')",mode=='attack'?'sel':'',lock)+button((a.raid?raid.attack:skills[a.role])+(a.cd?' '+a.cd:''),"setMode('skill')",s?'sel':'',lock||a.cd>0)+button('Guard','guard()','',lock)+'</div><div class=muted>'+(inspect?b.name+' · '+b.hp+'/'+b.max+' HP · ATK '+(b.raid?raid.strength:b.power)+(b.raid?' · '+raid.attack+' · '+raid.pattern:' · RNG '+b.range):'◆ '+(a.raid?raid.attack+' · '+raid.pattern:skills[a.role]+' · '+notes[a.role]))+'</div><div id=feed>'+log+'</div>'+rewards()
+draw()}
+onresize=()=>{if(page=='battle')draw()}
+titlePage();setInterval(()=>{if(!document.hidden)animate()},70)
+</script></html>
